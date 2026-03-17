@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Language Recognition | AI Interpreter</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🤟</span>
+        <span class="logo-text">SignLLM</span>
+      </div>
+      <div class="header-status">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Connecting...</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <main class="main-container">
+
+    <!-- Left: Camera Feed -->
+    <section class="camera-section">
+      <div class="section-title">Live Camera Feed</div>
+
+      <div class="camera-wrapper">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="canvas" style="display:none;"></canvas>
+        <div class="camera-overlay" id="cameraOverlay">
+          <span>📷 Click "Start Camera" to begin</span>
+        </div>
+        <!-- Prediction badge -->
+        <div class="prediction-badge" id="predictionBadge" style="display:none;">
+          <span class="pred-letter" id="predLetter">?</span>
+          <span class="pred-conf" id="predConf">0%</span>
+        </div>
+      </div>
+
+      <div class="camera-controls">
+        <button class="btn btn-primary" id="startBtn" onclick="startCamera()">
+          ▶ Start Camera
+        </button>
+        <button class="btn btn-danger" id="stopBtn" onclick="stopCamera()" disabled>
+          ⏹ Stop
+        </button>
+        <button class="btn btn-secondary" onclick="clearSession()">
+          🗑 Clear
+        </button>
+      </div>
+
+      <!-- Tips -->
+      <div class="tips-box">
+        <strong>📌 Tips for best results:</strong>
+        <ul>
+          <li>Keep hand centered in frame</li>
+          <li>Good lighting, plain background</li>
+          <li>Hold each sign for ~1 second</li>
+          <li>Keep hand 30–60 cm from camera</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Right: Results Panel -->
+    <section class="results-section">
+
+      <!-- Current Sign Detection -->
+      <div class="card">
+        <div class="card-title">🔍 Current Detection</div>
+        <div class="detection-display">
+          <div class="big-letter" id="currentSign">–</div>
+          <div class="confidence-bar-wrap">
+            <div class="confidence-bar" id="confidenceBar" style="width:0%"></div>
+          </div>
+          <div class="confidence-label" id="confidenceLabel">Confidence: –</div>
+        </div>
+      </div>
+
+      <!-- Detected Sequence -->
+      <div class="card">
+        <div class="card-title">📝 Detected Signs</div>
+        <div class="sequence-box" id="sequenceBox">
+          <span class="placeholder-text">Signs will appear here...</span>
+        </div>
+      </div>
+
+      <!-- LLM Translation -->
+      <div class="card">
+        <div class="card-title">🤖 LLM Sentence Builder</div>
+        <div class="sentence-box" id="sentenceBox">
+          <span class="placeholder-text">Press "Build Sentence" to translate...</span>
+        </div>
+        <div class="llm-controls">
+          <button class="btn btn-primary" onclick="buildSentence()">
+            ✨ Build Sentence
+          </button>
+          <button class="btn btn-secondary" onclick="speakSentence()">
+            🔊 Speak
+          </button>
+          <button class="btn btn-secondary" onclick="copySentence()">
+            📋 Copy
+          </button>
+        </div>
+        <div id="llmStatus" class="llm-status"></div>
+      </div>
+
+      <!-- ASL Reference -->
+      <div class="card">
+        <div class="card-title">📖 ASL Quick Reference</div>
+        <div class="alphabet-grid" id="alphabetGrid"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Sign Language Recognition using LLMs &nbsp;|&nbsp; Built with MediaPipe + Gemini AI + Flask</p>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
